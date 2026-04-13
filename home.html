@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>payoo MSF</title>
+
+    <!-- font awesome  -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- tailwind cdn  -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- daisyUi cdn  -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+  </head>
+  <body class="flex justify-center items-cente w-[100vw] h">
+    <main class="bg-[#f4f5f7] py-10 px-8 rounded-3xl w-[580px]">
+      <nav
+        class="flex items-center border-b-1 border-gray-400 pb-3 justify-between"
+      >
+        <div class="brand items-center gap-4 flex">
+          <img class="w-[50px]" src="./assets/Group.png" alt="" />
+          <div class="balence">
+            <h3 class="text-xl font-bold">$ <span id="balence">4500</span></h3>
+            <p class="text-gray-500">Add more balence</p>
+          </div>
+        </div>
+        <button onclick="logout()" class="rounded-md py-3 px-5 btn items-center gap-3 flex">
+          <i class="fa-solid text-gray-500 fa-arrow-right-from-bracket"></i>
+          <p class="text-gray-600">Log out</p>
+        </button>
+      </nav>
+      <!-- header section  -->
+      <header class="py-5">
+        <h1 class="text-3xl font-bold">
+          <i class="fa-solid text-yellow-500 fa-fire"></i>Welcome to Payoo
+        </h1>
+        <p class="text-gray-600">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati,
+          Lorem ipsum dolor sit amet.
+        </p>
+      </header>
+
+      <!-- dashboard section  -->
+      <section
+        class="dashboard grid py-5 place-content-center gap-5 grid-cols-3"
+      >
+        <div id="add_money" onclick="divClick(this)"
+          class="border-1 center grid bg-white place-content-center border-gray-300 rounded-lg p-4 w-40 h-30"
+        >
+          <img
+            class="w-[50%] mx-auto"
+            src="./assets/wallet1.png"
+            alt=""
+            srcset=""
+          />
+          <h3 class="text-lg">Add money</h3>
+        </div>
+        <div id="cash_out" onclick="divClick(this)"
+          class="border-1 center grid bg-white place-content-center border-gray-300 rounded-lg p-4 w-40 h-30"
+        >
+          <img
+            class="w-[50%] mx-auto"
+            src="./assets/send1.png"
+            alt=""
+            srcset=""
+          />
+          <h3 class="text-lg">Cash Out</h3>
+        </div>
+        <div id="transfer_money" onclick="divClick(this)"
+          class="border-1 center grid bg-white place-content-center border-gray-300 rounded-lg p-4 w-40 h-30"
+        >
+          <img
+            class="w-[50%] mx-auto"
+            src="./assets/money1.png"
+            alt=""
+            srcset=""
+          />
+          <h3 class="text-lg">Transfer Money</h3>
+        </div>
+        <div id="get_bonus" onclick="divClick(this)"
+          class="border-1 center grid bg-white place-content-center border-gray-300 rounded-lg p-4 w-40 h-30"
+        >
+          <img
+            class="w-[50%] mx-auto"
+            src="./assets/bonus1.png"
+            alt=""
+            srcset=""
+          />
+          <h3 class="text-lg">Get Bonus</h3>
+        </div>
+        <div id="pay_bill" onclick="divClick(this)"
+          class="border-1 center grid bg-white place-content-center border-gray-300 rounded-lg p-4 w-40 h-30"
+        >
+          <img
+            class="w-[50%] mx-auto"
+            src="./assets/purse1.png"
+            alt=""
+            srcset=""
+          />
+          <h3 class="text-lg">Pay Bill</h3>
+        </div>
+        <div id="transactions" onclick="divClick(this)"
+          class="border-1 center grid bg-white place-content-center border-gray-300 rounded-lg p-4 w-40 h-30"
+        >
+          <img
+            class="w-[50%] mx-auto"
+            src="./assets/transaction1.png"
+            alt=""
+            srcset=""
+          />
+          <h3 class="text-lg">transactions</h3>
+        </div>
+      </section>
+
+      <!-- add money section  -->
+      <section id="add_money_sec" class=" hidden add_money py-5">
+        <h3 class="text-2xl my-5 text-bold">Add Money</h3>
+        <form action="" class="bg-white space-y-8 py-10 px-5 rounded-lg">
+          <div class="flex flex-col gap-4">
+            <label class="text-2xl" for="">Select A Bank</label>
+            <select name="select" class="select bg-[#f4f5f7] rounded-xl h-12 w-[100%] px-4 outline-none">
+              <option class="font-bold" disabled selected>All bank</option>
+              <option>Crimson</option>
+              <option>Amber</option>
+              <option>Velvet</option>
+            </select>
+          </div>
+
+          <div class="">
+            <label class=" text-2xl" for="">Amount To Add</label> <br>
+            <input  type="text" id="add_ammount" placeholder="Enter Amount to Add" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+          <div class="">
+            <label class=" text-2xl" for="">Account Number</label> <br>
+            <input type="text" id="mobile" placeholder="Enter Your Account Number" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+          <div class="">
+            <label class=" text-2xl" for="">Pin Number</label> <br>
+            <input type="text" id="pin" placeholder="Enter Your Pin Number" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+        
+        <button id="add_btn" onclick="calculation('pin', 'add_ammount', 'add')" type="button" class="btn btn-primary">Add Amount</button>
+
+        </form>
+      </section>
+
+
+      <!-- cash out srction  -->
+       <section id="cash_out_sec" class="hidden add_money py-5">
+        <h3 class="text-2xl my-5 text-bold">Cash out</h3>
+        <form action="" class="bg-white space-y-8 py-10 px-5 rounded-lg">
+         
+
+          <div class="">
+            <label class=" text-2xl" for="">Agent Number</label> <br>
+            <input  type="text" id="agent_number" placeholder="Enter Agent Number" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+          <div class="">
+            <label class=" text-2xl" for="">Amount</label> <br>
+            <input type="text" id="cash_amount" placeholder="Enter Amount of Money" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+          <div class="">
+            <label class=" text-2xl" for="">Pin Number</label> <br>
+            <input type="text" id="cash_pin" placeholder="Enter Your Pin Number" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+        
+        <button id="add_btn" type="button" onclick="calculation('cash_pin', 'cash_amount', 'sub')" class="btn btn-primary">Cash Out</button>
+
+        </form>
+      </section>
+
+      <!-- Money transfar  -->
+       <section id="transfer_money_sec" class=" hidden add_money py-5">
+        <h3 class="text-2xl my-5 text-bold">Transfer Money</h3>
+        <form action="" class="bg-white space-y-8 py-10 px-5 rounded-lg">
+         
+
+          <div class="">
+            <label class=" text-2xl" for="">User Account Number</label> <br>
+            <input  type="text" id="agent_number" placeholder="Enter User Account Number" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+          <div class="">
+            <label class=" text-2xl" for="">Amount Of Money</label> <br>
+            <input type="text" id="transfer_amount" placeholder="Enter Amount of Money" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+          <div class="">
+            <label class=" text-2xl" for="">Pin Number</label> <br>
+            <input type="text" id="transfer_pin" placeholder="Enter Your Pin Number" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+        
+        <button id="add_btn" onclick="calculation('transfer_pin','transfer_amount', 'sub' )" type="button" class="btn btn-primary">Transfer Money</button>
+
+        </form>
+      </section>
+
+      <!-- Get Bonus  -->
+       <section id="get_bonus_sec" class="hidden add_money py-5">
+        <h3 class="text-2xl my-5 text-bold"> Get Bonus</h3>
+        <form action="" class="bg-white space-y-8 py-10 px-5 rounded-lg">
+         
+
+          
+          <div class="">
+            <label class=" text-2xl" for="">Enter Bonus Cupon</label> <br>
+            <input type="text" id="bonus_value" placeholder="Enter Cupon Number" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+            <p class="text-lg">10, 20, 30, 40, 50</p>
+
+        </div>
+        
+        <button id="add_btn" onclick="getBonus('bonus_value')" type="button" class="btn w-full btn-primary">Submit Cupon</button>
+
+        </form>
+      </section>
+
+
+       <!-- Pay bill section  -->
+      <section id="pay_bill_sec" class=" hidden add_money py-5">
+        <h3 class="text-2xl my-5 text-bold">Pay bill</h3>
+        <form action="" class="bg-white space-y-8 py-10 px-5 rounded-lg">
+          <div class="flex flex-col gap-4">
+            <label class="text-2xl" for="">Select A bill</label>
+            <select name="select" class="select bg-[#f4f5f7] rounded-xl h-12 w-[100%] px-4 outline-none">
+              <option class="font-bold" disabled selected>All Bill</option>
+              <option>Electricity</option>
+              <option>Gas</option>
+              <option>Water</option>
+            </select>
+          </div>
+
+          <div class="">
+            <label class=" text-2xl" for="">Amount of Bill</label> <br>
+            <input  type="text" id="bill_amount" placeholder="Enter Amount of Bill" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+          <div class="">
+            <label class=" text-2xl" for="">Bill Account Number</label> <br>
+            <input type="text" id="mobile" placeholder="Enter Your Bill Account Number" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+          <div class="">
+            <label class=" text-2xl" for="">Pin Number</label> <br>
+            <input type="text" id="bill_pin" placeholder="Enter Your Pin Number" class="input bg-[#f4f5f7] outline-none h-12 placeholder:text-xl p-4 w-full mt-3 rounded-xl" />
+        </div>
+        
+        <button id="add_btn" onclick="calculation('bill_pin', 'bill_amount', 'sub')" type="button" class="btn btn-primary">Pay Bill</button>
+
+        </form>
+      </section>
+
+      <!-- latest taransiction section  -->
+      <section id="transactions_sec" class="payment hidden py-5">
+        <div class="flex justify-between">
+          <h2 class="text-2xl font-bold">Latest Payment</h2>
+          <button class="btn">View All</button>
+        </div>
+
+        <div class="payments space-y-5 my-5">
+          <div
+            class="payment bg-white px-5 py-4 rounded-lg justify-center items-center flex"
+          >
+            <img
+              class="px-10 w-30"
+              src="./assets/wallet1.png"
+              alt=""
+              srcset=""
+            />
+            <div class="flex-auto">
+              <h4 class="font-bold text-md">Electricity Bill</h4>
+              <p class="text-gray-500">Tousday, 134</p>
+            </div>
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+          <div
+            class="payment bg-white px-5 py-4 rounded-lg justify-center items-center flex"
+          >
+            <img
+              class="px-10 w-30"
+              src="./assets/wallet1.png"
+              alt=""
+              srcset=""
+            />
+            <div class="flex-auto">
+              <h4 class="font-bold text-md">Electricity Bill</h4>
+              <p class="text-gray-500">Tousday, 134</p>
+            </div>
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+          <div
+            class="payment bg-white px-5 py-4 rounded-lg justify-center items-center flex"
+          >
+            <img
+              class="px-10 w-30"
+              src="./assets/wallet1.png"
+              alt=""
+              srcset=""
+            />
+            <div class="flex-auto">
+              <h4 class="font-bold text-md">Electricity Bill</h4>
+              <p class="text-gray-500">Tousday, 134</p>
+            </div>
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+          <div
+            class="payment bg-white px-5 py-4 rounded-lg justify-center items-center flex"
+          >
+            <img
+              class="px-10 w-30"
+              src="./assets/wallet1.png"
+              alt=""
+              srcset=""
+            />
+            <div class="flex-auto">
+              <h4 class="font-bold text-md">Electricity Bill</h4>
+              <p class="text-gray-500">Tousday, 134</p>
+            </div>
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+        
+    </script>
+
+    <script src="./js/add_money.js"></script>
+
+  </body>
+</html>
